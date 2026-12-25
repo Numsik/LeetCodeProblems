@@ -57,3 +57,38 @@ Explanation:
 Constraints:
 
 1 <= num <= 3999*/
+
+const symbols = [
+  { symbol: 'I', value: 1 },
+  { symbol: 'IV', value: 4 },
+  { symbol: 'V', value: 5 },
+  { symbol: 'IX', value: 9 },
+  { symbol: 'X', value: 10 },
+  { symbol: 'XL', value: 40 },
+  { symbol: 'L', value: 50 },
+  { symbol: 'XC', value: 90 },
+  { symbol: 'C', value: 100 },
+  { symbol: 'CD', value: 400 },
+  { symbol: 'D', value: 500 },
+  { symbol: 'CM', value: 900 },
+  { symbol: 'M', value: 1000 },
+]
+
+let intToRoman = function(num){
+    let vysledek= ""
+    while(true){
+        for(let i = symbols.length - 1; i >= 0; i--){
+            if(symbols[i].value <= num){
+                num -= symbols[i].value
+                vysledek = vysledek.concat(symbols[i].symbol)
+                break
+            }
+        }
+        if(num <= 0) {break}
+    }
+    return vysledek
+}
+
+console.log(intToRoman(99))
+
+
